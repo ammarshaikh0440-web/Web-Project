@@ -1,0 +1,245 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - JobFinder</title>
+    <link rel="stylesheet" href="../css/user-Dashboard.css">
+</head>
+
+<body>
+
+    <div class="dashboard-container">
+
+        <aside class="sidebar">
+
+            <div class="logo">
+                <h2>JobFinder<span>.</span></h2>
+            </div>
+
+            <div class="sidebar-menu">
+
+                <p class="menu-heading">MENU</p>
+
+                <a href="#" class="menu-link active" id="dashboardLink">
+                    <span>▦</span> Dashboard
+                </a>
+
+                <a href="jobs.html" class="menu-link">
+                    <span>⌕</span> Find Jobs
+                </a>
+
+                <a href="companies.html" class="menu-link">
+                    <span>▣</span> Companies
+                </a>
+
+                <p class="menu-heading account-heading">ACCOUNT</p>
+
+                <a href="#" class="menu-link" id="profileLink">
+                    <span>♙</span> My Profile
+                </a>
+
+                <a href="../php/logout.php" class="menu-link logout">
+                    <span>⇥</span> Logout
+                </a>
+
+            </div>
+
+            <div class="sidebar-footer">
+                <p>JobFinder</p>
+                <small>Find your next opportunity.</small>
+            </div>
+
+        </aside>
+
+
+        <main class="main-content">
+
+            <header class="topbar">
+
+                <div>
+                    <h2 id="pageTitle">Dashboard</h2>
+                    <p id="pageSubtitle">Manage your job search activity.</p>
+                </div>
+
+                <nav class="top-navigation">
+                    <a href="../index.html">Home</a>
+                    <a href="jobs.html">Find Jobs</a>
+                    <a href="companies.html">Companies</a>
+                    <a href="about.html">About Us</a>
+                    <a href="contact.html">Contact Us</a>
+                    <a href="dashboard.html" class="active">Dashboard</a>
+                </nav>
+
+                <div class="user-info">
+
+                    <div class="user-avatar" id="userAvatar"></div>
+
+                    <div>
+                        <h4 id="userName"></h4>
+                        <small>Job Seeker</small>
+                    </div>
+
+                </div>
+
+            </header>
+
+
+            <!-- DASHBOARD SECTION -->
+
+            <div id="dashboardSection">
+
+                <section class="welcome-section">
+
+                    <div>
+                        <h1 id="welcomeMessage">Welcome Back!</h1>
+                        <p>Explore job opportunities and find your next career opportunity.</p>
+                    </div>
+
+                    <a href="jobs.html" class="find-job-btn">
+                        + Find Jobs
+                    </a>
+
+                </section>
+
+
+                <section class="applications-card">
+
+                    <div class="section-header">
+
+                        <div>
+                            <h3>My Applications</h3>
+                            <p>Track the status of your job applications.</p>
+                        </div>
+
+                    </div>
+
+                    <div class="applications-table">
+
+                        <div class="table-header">
+                            <span>Job Title</span>
+                            <span>Company</span>
+                            <span>Applied Date</span>
+                            <span>Status</span>
+                        </div>
+
+                        <div id="applicationsContainer">
+
+                            <div class="empty-state">
+                                <h3>Loading Applications...</h3>
+                                <p>Please wait while we retrieve your applications.</p>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+            </div>
+
+
+            <!-- MY PROFILE SECTION -->
+
+            <section class="applications-card" id="profileSection" style="display: none;">
+
+                <div class="section-header">
+                    <div>
+                        <h3>Update Profile</h3>
+                        <p>Manage and update your personal information.</p>
+                    </div>
+                </div>
+
+                <form id="profileForm">
+
+                    <div class="profile-form-grid">
+
+                        <div class="profile-form-group">
+                            <label for="fullName">Full Name</label>
+                            <input type="text" id="fullName" name="full_name" required>
+                        </div>
+
+                        <div class="profile-form-group">
+                            <label for="email">Email Address</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+
+                        <div class="profile-form-group">
+                            <label for="phone">Phone Number</label>
+                            <input type="tel" id="phone" name="phone" required>
+                        </div>
+
+                        <div class="profile-form-group">
+                            <label for="education">Education</label>
+                            <input type="text" id="education" name="education"
+                                placeholder="Enter your education">
+                        </div>
+
+                        <div class="profile-form-group">
+                            <label for="skills">Skills</label>
+                            <input type="text" id="skills" name="skills"
+                                placeholder="HTML, CSS, PHP, etc.">
+                        </div>
+
+                        <div class="profile-form-group">
+                            <label for="experience">Experience</label>
+                            <input type="text" id="experience" name="experience"
+                                placeholder="e.g. Fresher, 1 year">
+                        </div>
+
+                        <div class="profile-form-group profile-full-width">
+                            <label for="bio">About Me</label>
+                            <textarea id="bio" name="bio" rows="5"
+                                placeholder="Write something about yourself"></textarea>
+                        </div>
+
+                    </div>
+
+                    <button type="submit" class="find-job-btn" id="saveProfileBtn">
+                        Save Changes
+                    </button>
+
+                    <p id="profileMessage"></p>
+
+                </form>
+
+            </section>
+
+
+            <footer>
+                <p>Copyright &copy; 2026 JobFinder. All Rights Reserved.</p>
+            </footer>
+
+        </main>
+
+    </div>
+
+
+    <script>
+
+        const userName = sessionStorage.getItem("userName");
+
+        if (!userName) {
+            window.location.href = "login.html";
+        } else {
+
+            document.getElementById("userName").textContent = userName;
+
+            document.getElementById("welcomeMessage").textContent =
+                "Welcome Back, " + userName + "!";
+
+            document.getElementById("userAvatar").textContent =
+                userName.charAt(0).toUpperCase();
+
+        }
+
+    </script>
+
+    <script src="../js/dashboard.js"></script>
+    <script src="../js/profile.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,253 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f7fc;
+    color: #263247;
+}
+
+a {
+    text-decoration: none;
+}
+
+/* Header */
+
+.page-header {
+    min-height: 75px;
+    padding: 15px 5%;
+    background: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 25px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+}
+
+.logo {
+    color: #14213d;
+    font-size: 25px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.logo span {
+    color: #2563eb;
+}
+
+.page-header nav {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 22px;
+}
+
+.page-header nav a {
+    color: #64748b;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.page-header nav a:hover {
+    color: #2563eb;
+}
+
+/* Main */
+
+.page-container {
+    max-width: 850px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+.back-link {
+    display: inline-block;
+    margin-bottom: 18px;
+    color: #2563eb;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.application-card {
+    background: white;
+    padding: 35px;
+    border-radius: 12px;
+    box-shadow: 0 3px 18px rgba(0, 0, 0, 0.04);
+}
+
+.form-heading {
+    margin-bottom: 25px;
+}
+
+.eyebrow {
+    color: #2563eb;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1.2px;
+}
+
+.form-heading h1 {
+    margin: 10px 0;
+    color: #14213d;
+    font-size: 27px;
+}
+
+.form-heading p {
+    color: #78869d;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* Selected Job */
+
+.job-info {
+    padding: 18px;
+    margin-bottom: 25px;
+    background: #f4f7fc;
+    border-left: 4px solid #2563eb;
+    border-radius: 7px;
+}
+
+.job-info h2 {
+    margin-bottom: 7px;
+    color: #14213d;
+    font-size: 16px;
+}
+
+.job-info p {
+    color: #78869d;
+    font-size: 13px;
+}
+
+/* Form */
+
+.form-group {
+    margin-bottom: 22px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 10px;
+    color: #263247;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.form-group label span {
+    color: #dc2626;
+}
+
+textarea {
+    width: 100%;
+    min-height: 180px;
+    padding: 14px;
+    border: 1px solid #d8e0ec;
+    border-radius: 7px;
+    outline: none;
+    resize: vertical;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+textarea:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.10);
+}
+
+.form-group small {
+    display: block;
+    margin-top: 8px;
+    color: #8995a8;
+    font-size: 12px;
+}
+
+.form-group .error-message {
+    color: #dc2626;
+}
+
+.account-note {
+    padding: 13px 15px;
+    margin-bottom: 20px;
+    background: #eef4ff;
+    color: #31558f;
+    border-radius: 7px;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.terms-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 22px;
+    color: #64748b;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.terms-row input {
+    margin-top: 2px;
+    accent-color: #2563eb;
+}
+
+button {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 7px;
+    background: #2563eb;
+    color: white;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #1d4ed8;
+}
+
+button:disabled {
+    background: #94a3b8;
+    cursor: not-allowed;
+}
+
+.form-message {
+    margin-top: 15px;
+    font-size: 13px;
+    color: #dc2626;
+}
+
+/* Footer */
+
+footer {
+    padding: 25px;
+    color: #8995a8;
+    text-align: center;
+    font-size: 12px;
+}
+
+/* Responsive */
+
+@media (max-width: 750px) {
+    .page-header {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 18px 5%;
+    }
+
+    .page-header nav {
+        gap: 14px;
+    }
+
+    .application-card {
+        padding: 24px 18px;
+    }
+
+    .form-heading h1 {
+        font-size: 23px;
+    }
+}

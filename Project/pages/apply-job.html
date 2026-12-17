@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apply for Job - JobFinder</title>
+    <link rel="stylesheet" href="../css/apply-job.css">
+    <script src="../js/apply-job.js" defer></script>
+</head>
+
+<body>
+
+    <header class="page-header">
+        <a href="../index.html" class="logo">JobFinder<span>.</span></a>
+
+        <nav>
+            <a href="../index.html">Home</a>
+            <a href="jobs.html">Find Jobs</a>
+            <a href="companies.html">Companies</a>
+            <a href="about.html">About Us</a>
+            <a href="contact.html">Contact Us</a>
+            <a href="dashboard.html">Dashboard</a>
+        </nav>
+    </header>
+
+    <main class="page-container">
+
+        <a href="jobs.html" class="back-link">&larr; Back to Jobs</a>
+
+        <section class="application-card">
+
+            <div class="form-heading">
+                <span class="eyebrow">JOB APPLICATION</span>
+                <h1>Apply for this Job</h1>
+                <p>Introduce yourself and explain why you are suitable for this position.</p>
+            </div>
+
+            <div id="jobInfo" class="job-info">
+                <h2>Selected Job</h2>
+                <p>Your selected job will be linked to this application.</p>
+            </div>
+
+            <form id="applicationForm" action="../php/submit-application.php" method="POST">
+
+                <input type="hidden" id="jobId" name="job_id">
+
+                <div class="form-group">
+                    <label for="coverLetter">Cover Letter <span>*</span></label>
+                    <textarea
+                        id="coverLetter"
+                        name="cover_letter"
+                        rows="8"
+                        placeholder="Write a short introduction, describe your relevant skills, and explain why you want this job..."
+                        required
+                        minlength="30"
+                        maxlength="3000"></textarea>
+                    <small>Write at least 30 characters. Maximum 3000 characters.</small>
+                    <small id="letterError" class="error-message"></small>
+                </div>
+
+                <div class="account-note">
+                    Your account details will be attached to this application automatically.
+                </div>
+
+                <label class="terms-row">
+                    <input type="checkbox" id="confirmDetails" required>
+                    <span>I confirm that the information in my application is correct.</span>
+                </label>
+
+                <button type="submit" id="submitButton">Submit Application</button>
+
+                <p id="formMessage" class="form-message" aria-live="polite"></p>
+
+            </form>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>Copyright &copy; 2026 JobFinder. All Rights Reserved.</p>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,598 @@
+
+/* ============================= */
+/* GENERAL */
+/* ============================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f7fc;
+    color: #263247;
+}
+
+a {
+    text-decoration: none;
+}
+
+/* ============================= */
+/* DASHBOARD LAYOUT */
+/* ============================= */
+
+.dashboard-container {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* ============================= */
+/* SIDEBAR */
+/* ============================= */
+
+.sidebar {
+    width: 245px;
+    min-width: 245px;
+    background: #14213d;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    padding: 28px 20px;
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: bold;
+    margin-bottom: 45px;
+}
+
+.logo span {
+    color: #60a5fa;
+}
+
+.sidebar-menu {
+    flex: 1;
+}
+
+.menu-heading {
+    color: #8998b3;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    margin: 15px 10px;
+}
+
+.account-heading {
+    margin-top: 35px;
+}
+
+.menu-link {
+    display: block;
+    color: #c4cde0;
+    padding: 13px 12px;
+    margin-bottom: 8px;
+    border-radius: 7px;
+    font-size: 14px;
+    transition: 0.2s;
+}
+
+.menu-link span {
+    margin-right: 10px;
+}
+
+.menu-link:hover,
+.menu-link.active {
+    background: #263b60;
+    color: white;
+}
+
+.menu-link.logout:hover {
+    background: #713b48;
+}
+
+.sidebar-footer {
+    border-top: 1px solid #34445f;
+    padding-top: 20px;
+    color: white;
+    font-size: 14px;
+}
+
+.sidebar-footer small {
+    display: block;
+    color: #8998b3;
+    margin-top: 7px;
+}
+
+/* ============================= */
+/* MAIN CONTENT */
+/* ============================= */
+
+.main-content {
+    flex: 1;
+    min-width: 0;
+    padding: 25px 35px;
+}
+
+/* ============================= */
+/* TOP NAVIGATION */
+/* ============================= */
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    background: white;
+    padding: 18px 22px;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+}
+
+.topbar h2 {
+    font-size: 21px;
+    margin-bottom: 6px;
+}
+
+.topbar p {
+    color: #8995a8;
+    font-size: 12px;
+}
+
+.top-navigation {
+    display: flex;
+    align-items: center;
+    gap: 17px;
+    flex-wrap: wrap;
+}
+
+.top-navigation a {
+    color: #64748b;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.top-navigation a:hover,
+.top-navigation a.active {
+    color: #2563eb;
+}
+
+/* ============================= */
+/* USER INFORMATION */
+/* ============================= */
+
+.user-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    white-space: nowrap;
+}
+
+.user-avatar {
+    width: 38px;
+    height: 38px;
+    background: #e5edff;
+    color: #2563eb;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 16px;
+}
+
+.user-info h4 {
+    font-size: 12px;
+    margin-bottom: 4px;
+}
+
+.user-info small {
+    color: #8995a8;
+    font-size: 11px;
+}
+
+/* ============================= */
+/* WELCOME SECTION */
+/* ============================= */
+
+.welcome-section {
+    background: #14213d;
+    color: white;
+    padding: 35px;
+    margin-top: 25px;
+    border-radius: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.welcome-section h1 {
+    font-size: 27px;
+    margin-bottom: 12px;
+}
+
+.welcome-section p {
+    color: #c4cde0;
+    font-size: 14px;
+}
+
+.find-job-btn {
+    display: inline-block;
+    background: #2563eb;
+    color: white;
+    padding: 13px 20px;
+    border-radius: 7px;
+    font-size: 13px;
+    font-weight: bold;
+    white-space: nowrap;
+    cursor: pointer;
+    border: none;
+}
+
+.find-job-btn:hover {
+    background: #1d4ed8;
+}
+
+/* ============================= */
+/* APPLICATIONS CARD */
+/* ============================= */
+
+.applications-card {
+    background: white;
+    margin-top: 25px;
+    padding: 28px;
+    border-radius: 12px;
+    box-shadow: 0 3px 15px rgba(0, 0, 0, 0.03);
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 22px;
+}
+
+.section-header h3 {
+    font-size: 20px;
+    margin-bottom: 7px;
+}
+
+.section-header p {
+    color: #8995a8;
+    font-size: 13px;
+}
+
+/* ============================= */
+/* APPLICATIONS TABLE */
+/* ============================= */
+
+.applications-table {
+    width: 100%;
+    border: 1px solid #e8edf5;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.table-header {
+    display: grid;
+    grid-template-columns: 1.5fr 1.2fr 1fr 1fr;
+    gap: 10px;
+    padding: 16px;
+    background: #f4f7fc;
+    color: #64748b;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.application-row {
+    display: grid;
+    grid-template-columns: 1.5fr 1.2fr 1fr 1fr;
+    gap: 10px;
+    padding: 18px 16px;
+    border-top: 1px solid #e8edf5;
+    align-items: center;
+    font-size: 13px;
+    color: #263247;
+}
+
+.application-status {
+    color: #b7791f;
+    background: #fff4d6;
+    padding: 7px 12px;
+    border-radius: 20px;
+    width: fit-content;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+/* ============================= */
+/* EMPTY APPLICATIONS */
+/* ============================= */
+
+.empty-state {
+    text-align: center;
+    padding: 45px 15px;
+}
+
+.empty-icon {
+    width: 60px;
+    height: 60px;
+    margin: 0 auto 17px;
+    background: #e5edff;
+    color: #2563eb;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 25px;
+}
+
+.empty-state h3 {
+    font-size: 18px;
+    margin-bottom: 10px;
+}
+
+.empty-state p {
+    color: #8995a8;
+    font-size: 13px;
+    margin-bottom: 20px;
+}
+
+.empty-state a {
+    display: inline-block;
+    background: #2563eb;
+    color: white;
+    padding: 12px 20px;
+    border-radius: 7px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.empty-state a:hover {
+    background: #1d4ed8;
+}
+
+/* ============================= */
+/* MY PROFILE */
+/* ============================= */
+
+#profileSection {
+    display: none;
+    background: #ffffff;
+    margin-top: 25px;
+    padding: 35px;
+    border: 1px solid #e8edf5;
+    border-radius: 16px;
+    box-shadow: 0 5px 25px rgba(20, 40, 80, 0.05);
+}
+
+#profileSection .section-header {
+    margin-bottom: 30px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #edf0f5;
+}
+
+#profileSection .section-header h3 {
+    font-size: 23px;
+    color: #172554;
+}
+
+#profileSection .section-header p {
+    color: #8993a4;
+    margin-top: 8px;
+}
+
+/* PROFILE FORM GRID */
+
+#profileSection .profile-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+    margin: 30px 0;
+}
+
+/* FORM GROUPS */
+
+#profileSection .profile-form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 0;
+}
+
+/* LABELS */
+
+#profileSection .profile-form-group label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    color: #344054;
+}
+
+/* INPUTS AND TEXTAREA */
+
+#profileSection .profile-form-group input,
+#profileSection .profile-form-group textarea {
+    display: block;
+    width: 100%;
+    padding: 13px 15px;
+    border: 1px solid #d0d5dd;
+    border-radius: 9px;
+    background: #f9fafb;
+    color: #344054;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    outline: none;
+}
+
+#profileSection .profile-form-group input {
+    height: 48px;
+}
+
+#profileSection .profile-form-group textarea {
+    min-height: 130px;
+    resize: vertical;
+}
+
+/* INPUT FOCUS */
+
+#profileSection .profile-form-group input:focus,
+#profileSection .profile-form-group textarea:focus {
+    border-color: #2563eb;
+    background: #ffffff;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+/* ABOUT ME FULL WIDTH */
+
+#profileSection .profile-full-width {
+    grid-column: 1 / -1;
+}
+
+/* SAVE BUTTON */
+
+#profileSection #saveProfileBtn {
+    background: #2563eb;
+    color: #ffffff;
+    padding: 14px 25px;
+    border: none;
+    border-radius: 9px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+#profileSection #saveProfileBtn:hover {
+    background: #1d4ed8;
+}
+
+#profileSection #saveProfileBtn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+#profileSection #profileMessage {
+    margin-top: 15px;
+    font-size: 14px;
+}
+
+/* ============================= */
+/* FOOTER */
+/* ============================= */
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #8995a8;
+    font-size: 12px;
+}
+
+/* ============================= */
+/* RESPONSIVE DESIGN */
+/* ============================= */
+
+@media (max-width: 1100px) {
+
+    .sidebar {
+        width: 210px;
+        min-width: 210px;
+    }
+
+    .main-content {
+        padding: 20px;
+    }
+
+    .topbar {
+        flex-wrap: wrap;
+    }
+
+    .top-navigation {
+        order: 3;
+        width: 100%;
+    }
+}
+
+@media (max-width: 700px) {
+
+    .dashboard-container {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        min-width: 100%;
+        padding: 18px;
+    }
+
+    .logo {
+        margin-bottom: 20px;
+    }
+
+    .sidebar-footer {
+        display: none;
+    }
+
+    .main-content {
+        padding: 15px;
+    }
+
+    .topbar {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .top-navigation {
+        gap: 15px;
+    }
+
+    .welcome-section {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 25px;
+    }
+
+    .welcome-section h1 {
+        font-size: 22px;
+    }
+
+    .applications-card {
+        padding: 18px;
+    }
+
+    .table-header,
+    .application-row {
+        grid-template-columns: 1fr 1fr;
+        row-gap: 15px;
+    }
+
+    #profileSection {
+        padding: 22px;
+    }
+}
+
+/* ============================= */
+/* FORCE TWO-COLUMN PROFILE FORM */
+/* ============================= */
+
+#profileSection .profile-form-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 24px;
+}
+
+#profileSection .profile-form-group {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+}
+
+#profileSection .profile-form-group input,
+#profileSection .profile-form-group textarea {
+    width: 100%;
+}
+
+#profileSection .profile-full-width {
+    grid-column: 1 / -1;
+}

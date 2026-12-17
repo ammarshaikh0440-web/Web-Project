@@ -1,0 +1,216 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>JobFinder - Find Your Dream Job</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/script.js" defer></script>
+</head>
+
+<body>
+
+    <header>
+        <h1>JobFinder</h1>
+
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="pages/jobs.html">Find Jobs</a>
+            <a href="pages/companies.html">Companies</a>
+            <a href="pages/about.html">About Us</a>
+            <a href="pages/contact.html">Contact Us</a>
+
+            <span id="guestLinks">
+                <a href="pages/login.html">Login</a>
+                <a href="pages/register.html">Register</a>
+            </span>
+
+            <span id="userLinks" style="display: none;">
+                <a href="seeker/dashboard.php">Dashboard</a>
+                <a href="php/logout.php">Logout</a>
+            </span>
+        </nav>
+    </header>
+
+    <main>
+
+        <section class="hero">
+
+            <div class="hero-content">
+                <p class="hero-tag">YOUR CAREER STARTS HERE</p>
+
+                <h2>Find Your Dream Job Today</h2>
+
+                <p>
+                    Discover exciting career opportunities,
+                    find jobs that match your skills and take
+                    the next step towards your future.
+                </p>
+
+                <form class="hero-search" action="pages/jobs.html" method="get">
+
+                    <div>
+                        <label for="keyword">Job Title or Keyword</label>
+                        <input type="text" id="keyword" name="keyword"
+                               placeholder="e.g. Web Developer">
+                    </div>
+
+                    <div>
+                        <label for="location">Location</label>
+                        <input type="text" id="location" name="location"
+                               placeholder="e.g. Islamabad">
+                    </div>
+
+                    <button type="submit">Search Jobs</button>
+
+                </form>
+            </div>
+
+        </section>
+
+        <section class="featured-section">
+
+            <div class="section-heading">
+                <p class="section-tag">CAREER OPPORTUNITIES</p>
+                <h2>Featured Jobs</h2>
+                <p>Explore some of our latest job opportunities.</p>
+            </div>
+
+            <div class="featured-jobs">
+
+                <article class="featured-card">
+                    <span class="job-type">Full Time</span>
+                    <h3>Frontend Developer</h3>
+                    <p class="company-name">Tech Solutions</p>
+                    <p>Location: Rawalpindi</p>
+                    <p>Salary: 50,000 - 70,000 PKR</p>
+                    <a href="php/job-details.php?id=1">View Details</a>
+                </article>
+
+                <article class="featured-card">
+                    <span class="job-type">Full Time</span>
+                    <h3>PHP Web Developer</h3>
+                    <p class="company-name">Digital Works</p>
+                    <p>Location: Islamabad</p>
+                    <p>Salary: 60,000 - 80,000 PKR</p>
+                    <a href="php/job-details.php?id=2">View Details</a>
+                </article>
+
+                <article class="featured-card">
+                    <span class="job-type">Part Time</span>
+                    <h3>Graphic Designer</h3>
+                    <p class="company-name">Creative Studio</p>
+                    <p>Location: Lahore</p>
+                    <p>Salary: 30,000 - 45,000 PKR</p>
+                    <a href="php/job-details.php?id=3">View Details</a>
+                </article>
+
+            </div>
+
+            <div class="view-all">
+                <a href="pages/jobs.html">Explore All Jobs</a>
+            </div>
+
+        </section>
+
+        <section class="benefits-section">
+
+            <div class="section-heading">
+                <p class="section-tag">WHY JOBFINDER?</p>
+                <h2>Make Your Job Search Easier</h2>
+                <p>Everything you need to move forward in your career.</p>
+            </div>
+
+            <div class="benefits-grid">
+
+                <article class="benefit-card">
+                    <div class="benefit-icon">01</div>
+                    <h3>Find Jobs Easily</h3>
+                    <p>
+                        Search for opportunities according to
+                        your skills and preferred location.
+                    </p>
+                </article>
+
+                <article class="benefit-card">
+                    <div class="benefit-icon">02</div>
+                    <h3>Apply for Jobs</h3>
+                    <p>
+                        Discover suitable opportunities and
+                        submit your job applications.
+                    </p>
+                </article>
+
+                <article class="benefit-card">
+                    <div class="benefit-icon">03</div>
+                    <h3>Track Applications</h3>
+                    <p>
+                        Keep track of your submitted applications
+                        through your account.
+                    </p>
+                </article>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer class="main-footer">
+
+        <div class="footer-content">
+
+            <div>
+                <h3>JobFinder</h3>
+                <p>Find the right job and build your future.</p>
+            </div>
+
+            <div>
+                <h3>Quick Links</h3>
+                <a href="pages/about.html">About Us</a>
+                <a href="pages/jobs.html">Find Jobs</a>
+                <a href="pages/contact.html">Contact Us</a>
+            </div>
+
+            <div>
+                <h3>Account</h3>
+                <a href="pages/login.html">Login</a>
+                <a href="pages/register.html">Create Account</a>
+            </div>
+
+        </div>
+
+        <p class="copyright">
+            Copyright &copy; 2026 JobFinder. All Rights Reserved.
+        </p>
+
+    </footer>
+
+    <script>
+    fetch("php/check-session.php", {
+        cache: "no-store"
+    })
+    .then(response => response.json())
+    .then(data => {
+
+        if (data.loggedIn) {
+            document.getElementById("guestLinks").style.display = "none";
+            document.getElementById("userLinks").style.display = "inline";
+        } else {
+            document.getElementById("guestLinks").style.display = "inline";
+            document.getElementById("userLinks").style.display = "none";
+        }
+
+    })
+    .catch(error => {
+        console.error("Session check failed:", error);
+    });
+</script>
+
+</body>
+
+</html>
